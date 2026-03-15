@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { font-family: 'Nunito', sans-serif; }
+  h1,h2,h3 { font-family: 'Playfair Display', serif; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-teal2 to-teal text-white font-bold py-2.5 px-5 rounded-lg text-sm transition-all hover:-translate-y-0.5 hover:shadow-lg cursor-pointer border-none;
+  }
+  .btn-outline {
+    @apply bg-transparent border-2 border-gray-200 text-gray-500 font-bold py-2.5 px-5 rounded-lg text-sm transition-all hover:border-teal2 hover:text-teal cursor-pointer;
+  }
+  .card {
+    @apply bg-white border border-gray-100 rounded-2xl p-5 shadow-sm;
+  }
+  .form-input {
+    @apply w-full bg-gray-50 border-2 border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none transition-all focus:border-teal2 focus:bg-white;
+  }
+  .badge-green  { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800; }
+  .badge-gold   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800; }
+  .badge-blue   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800; }
+  .badge-purple { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800; }
+  .badge-red    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800; }
+  .badge-gray   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-gray-600; }
+  .badge-teal   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800; }
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 4px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #14B8CC; border-radius: 2px; }
