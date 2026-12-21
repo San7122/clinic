@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 const KB = [
   { match:['timing','time','open','close','hours','kab','baje','schedule','samay','when'],
-    reply:`🕐 *Clinic Timings:*\n\n🌅 Morning: 9:00 AM – 1:00 PM\n🌆 Evening: 5:00 PM – 8:00 PM\n\n📅 Monday to Saturday\n🔴 Sunday: Closed\n\n📞 Emergency: +91 98765 43210` },
+    reply:`🕐 *Clinic Timings:*\n\n🌅 Morning: 9:00 AM – 1:00 PM\n🌆 Evening: 5:00 PM – 8:00 PM\n\n📅 Monday to Saturday\n🔴 Sunday: Closed\n\n📞 Emergency: ${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}` },
 
   { match:['doctor','dr','amit','swati','physician','specialist','kaun','available','consult','which'],
     reply:`👨‍⚕️ *Dr. Amit Kumar*\nMD Medicine · MBBS (VIMS)\nSpeciality: Heart, BP, Kidney, Liver, Diabetes, Thyroid\nFee: ₹300\n\n👩‍⚕️ *Dr. Swati*\nMD/MS Gynecologist · MBBS (VIMS)\nSpeciality: Pregnancy, LSCS, Normal Delivery\nFee: ₹400\n\n🗓️ Both available Mon–Sat` },
@@ -12,13 +12,13 @@ const KB = [
     reply:`💰 *Consultation Fees:*\n\n👨‍⚕️ Dr. Amit Kumar — ₹300\n👩‍⚕️ Dr. Swati — ₹400\n\n✅ Cash & UPI accepted\n✅ GPay / PhonePe / Paytm\n\n💊 Medicine charges extra` },
 
   { match:['book','appointment','appoint','slot','visit','aana','milna','schedule'],
-    reply:`📅 *Book Appointment:*\n\n1️⃣ Tap "Doctors" tab above\n2️⃣ Choose your doctor\n3️⃣ Pick date & time slot\n4️⃣ Confirm booking ✅\n\nYou'll get WhatsApp confirmation!\n\n📞 Or call: +91 98765 43210` },
+    reply:`📅 *Book Appointment:*\n\n1️⃣ Tap "Doctors" tab above\n2️⃣ Choose your doctor\n3️⃣ Pick date & time slot\n4️⃣ Confirm booking ✅\n\nYou'll get WhatsApp confirmation!\n\n📞 Or call: ${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}` },
 
   { match:['token','queue','waiting','number','turn','serial','kab','wait'],
     reply:`🔢 *Token System:*\n\nAfter paying at counter → you get a token number\n\n📺 Live queue shows:\n• Who is with doctor now\n• Your position in line\n\nCheck "Queue" tab to see live status!\n\nSit comfortably — we'll call your number 😊` },
 
   { match:['pregnancy','delivery','lscs','gynec','obgyn','pregnant','garbh','normal delivery'],
-    reply:`👩‍⚕️ *Pregnancy & Gynecology — Dr. Swati:*\n\n✅ Pregnancy checkups\n✅ Normal delivery\n✅ LSCS (C-section)\n✅ Gynecology issues\n✅ Antenatal care\n\nFee: ₹400\n📞 +91 98765 43210` },
+    reply:`👩‍⚕️ *Pregnancy & Gynecology — Dr. Swati:*\n\n✅ Pregnancy checkups\n✅ Normal delivery\n✅ LSCS (C-section)\n✅ Gynecology issues\n✅ Antenatal care\n\nFee: ₹400\n📞 ${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}` },
 
   { match:['diabetes','sugar','bp','blood pressure','thyroid','heart','kidney','liver','chest'],
     reply:`🩺 *General Medicine — Dr. Amit Kumar:*\n\n✅ High/Low Blood Pressure\n✅ Diabetes / Sugar\n✅ Thyroid disorders\n✅ Heart problems\n✅ Kidney & Liver diseases\n✅ Chest & breathing issues\n\nFee: ₹300 · Mon–Sat` },
@@ -27,7 +27,7 @@ const KB = [
     reply:`🧪 *Tests & Reports:*\n\nDoctor will refer you for:\n✅ Blood tests\n✅ Urine analysis\n✅ X-Ray & ECG\n✅ Sugar / HbA1c\n✅ Thyroid profile\n\nBring previous reports on your visit 📋` },
 
   { match:['address','location','kahan','where','reach','map','direction','gps'],
-    reply:`📍 *Clinic Location:*\n\nRNT Memorial Clinic\nJaipur, Rajasthan\n\n📞 Call for directions:\n+91 98765 43210\n\n🕐 Mon–Sat · 9AM–8PM\n(Lunch break 1–5 PM)` },
+    reply:`📍 *Clinic Location:*\n\nRNT Memorial Clinic\nJaipur, Rajasthan\n\n📞 Call for directions:\n${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}\n\n🕐 Mon–Sat · 9AM–8PM\n(Lunch break 1–5 PM)` },
 
   { match:['online','upi','gpay','phonepe','paytm','card','payment','digital'],
     reply:`💳 *Payment Options:*\n\n✅ Cash\n✅ UPI (GPay, PhonePe, Paytm)\n✅ QR Code at counter\n\nOnline payment → token issued automatically ⚡\nNo need to wait at counter!` },
@@ -36,22 +36,22 @@ const KB = [
     reply:`🔁 *Follow-up Visit:*\n\nTell receptionist you're a follow-up patient\n\n✅ Your records load instantly\n✅ Doctor sees last visit & medicines\n✅ Follow-up fee may be lower\n\n📅 Book in advance to avoid waiting!` },
 
   { match:['medicine','tablet','capsule','dawa','dawai','prescription'],
-    reply:`💊 *Medicine & Prescription:*\n\nAfter consultation:\n✅ Doctor writes prescription\n✅ You get WhatsApp reminder for medicines\n✅ Records saved digitally\n\nFor refill: Call +91 98765 43210\nOr book follow-up appointment` },
+    reply:`💊 *Medicine & Prescription:*\n\nAfter consultation:\n✅ Doctor writes prescription\n✅ You get WhatsApp reminder for medicines\n✅ Records saved digitally\n\nFor refill: Call ${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}\nOr book follow-up appointment` },
 
   { match:['emergency','urgent','serious','help','abhi','jaldi','immediately'],
-    reply:`🚨 *Emergency Help:*\n\nCall immediately:\n📞 *+91 98765 43210*\n\nFor life-threatening emergency:\n🏥 Go to nearest hospital emergency\n\nFor same-day appointment:\nCall us and we'll fit you in ASAP 🙏` },
+    reply:`🚨 *Emergency Help:*\n\nCall immediately:\n📞 *${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}*\n\nFor life-threatening emergency:\n🏥 Go to nearest hospital emergency\n\nFor same-day appointment:\nCall us and we'll fit you in ASAP 🙏` },
 
   { match:['cancel','reschedule','change','appointment cancel'],
-    reply:`❌ *Cancel / Reschedule:*\n\nTo cancel or reschedule:\n📞 Call: +91 98765 43210\n💬 WhatsApp: +91 98765 43210\n\nPlease inform at least 2 hours before your appointment time 🙏` },
+    reply:`❌ *Cancel / Reschedule:*\n\nTo cancel or reschedule:\n📞 Call: ${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}\n💬 WhatsApp: ${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}\n\nPlease inform at least 2 hours before your appointment time 🙏` },
 
   { match:['hello','hi','hey','namaste','namaskar','hii','good morning','good evening','helo'],
     reply:`Namaste! 🙏 Welcome to *RNT Memorial Clinic*!\n\nI'm your AI health assistant. I can help with:\n\n📅 Appointment booking\n🕐 Clinic timings\n👨‍⚕️ Doctor information\n💰 Consultation fees\n🔢 Queue status\n\nKya help kar sakta hoon? 😊` },
 
   { match:['thank','thanks','shukriya','dhanyawad','bye','goodbye','ok','theek'],
-    reply:`आपका बहुत धन्यवाद! 🙏\n\n*RNT Memorial Clinic* is always here for you.\n\n📞 +91 98765 43210\n🕐 Mon–Sat · 9AM – 8PM\n\n*आपका स्वास्थ्य हमारी प्रतिबद्धता* ✚\n\nStay healthy! 😊` },
+    reply:`आपका बहुत धन्यवाद! 🙏\n\n*RNT Memorial Clinic* is always here for you.\n\n📞 ${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}\n🕐 Mon–Sat · 9AM – 8PM\n\n*आपका स्वास्थ्य हमारी प्रतिबद्धता* ✚\n\nStay healthy! 😊` },
 ]
 
-const FALLBACK = `Hmm, I'm not sure about that! 🤔\n\nI can help with:\n📅 Appointments & booking\n🕐 Clinic timings\n👨‍⚕️ Doctor details\n💰 Fees\n🔢 Queue status\n\nOr call us directly:\n📞 *+91 98765 43210* 🙏`
+const FALLBACK = `Hmm, I'm not sure about that! 🤔\n\nI can help with:\n📅 Appointments & booking\n🕐 Clinic timings\n👨‍⚕️ Doctor details\n💰 Fees\n🔢 Queue status\n\nOr call us directly:\n📞 *${import.meta.env.VITE_CLINIC_CONTACT || 'the clinic reception'}* 🙏`
 
 const QUICK = ['🕐 Clinic timings?','💰 Consultation fees?','📅 How to book?','👨‍⚕️ Which doctors?']
 
